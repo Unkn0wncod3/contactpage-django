@@ -27,6 +27,10 @@ python manage.py runserver
 ```
 Visit http://localhost:8000/ and check the server console to see submitted form data.
 
+## Screenshots
+![Contact form screenshot](contact_form.png)
+![Success page screenshot](contact_success.png)
+
 ## Project Structure
 - `contact/` - app with views, forms, and URLs for the contact workflow
 - `templates/` - base layout plus form and success templates
