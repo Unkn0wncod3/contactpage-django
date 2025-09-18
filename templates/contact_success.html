@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Message Sent{% endblock %}
+
+{% block content %}
+  <section class="card success-card">
+    <h2>Thank you!</h2>
+    <p>Your message has been sent successfully. I will contact you soon.</p>
+    <a href="{% url 'contact' %}" class="btn">Send another message</a>
+  </section>
+{% endblock %}

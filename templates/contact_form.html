@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<section class="card contact-card">
+  <header class="card-header">
+    <h2>Let&apos;s get in touch</h2>
+  </header>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+    <div class="error">{{ form.non_field_errors|striptags }}</div>
+    {% endif %}
+
+    <div class="form-row">
+      <label for="{{ form.name.id_for_label }}">Name</label>
+      {{ form.name }}
+      {% if form.name.errors %}
+      <div class="error">{{ form.name.errors|striptags }}</div>
+      {% endif %}
+    </div>
+
+    <div class="form-row">
+      <label for="{{ form.email.id_for_label }}">Email</label>
+      {{ form.email }}
+      {% if form.email.errors %}
+      <div class="error">{{ form.email.errors|striptags }}</div>
+      {% endif %}
+    </div>
+
+    <div class="form-row">
+      <label for="{{ form.subject.id_for_label }}">Subject</label>
+      {{ form.subject }}
+      {% if form.subject.errors %}
+      <div class="error">{{ form.subject.errors|striptags }}</div>
+      {% endif %}
+    </div>
+
+    <div class="form-row">
+      <label for="{{ form.message.id_for_label }}">Message</label>
+      {{ form.message }}
+      {% if form.message.errors %}
+      <div class="error">{{ form.message.errors|striptags }}</div>
+      {% endif %}
+    </div>
+
+    <div class="form-row checkbox">
+      <div class="checkbox-wrapper">
+        {{ form.consent }}
+        {{ form.consent.label_tag }}
+      </div>
+      {% if form.consent.errors %}
+      <div class="error">{{ form.consent.errors|striptags }}</div>
+      {% endif %}
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn">Send</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
